@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Styling Techniques Demo</title>
+
+  <!-- Internal CSS (includes what was external) -->
+  <style>
+    :root {
+      --main-color: #4CAF50;
+      --bg-color: #f9f9f9;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h1 {
+      color: darkred;
+    }
+
+    /* Internal CSS Example */
+    .internal {
+      color: darkblue;
+      font-style: italic;
+      background: #eef;
+      padding: 5px;
+      border-radius: 5px;
+    }
+
+    /* External CSS Example (now included internally) */
+    .external {
+      color: navy;
+      background: #ddd;
+      padding: 5px;
+      border-left: 5px solid navy;
+    }
+
+    /* CSS Variables Example */
+    .variable-demo {
+      color: var(--main-color);
+      background: var(--bg-color);
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    /* Flexbox Example */
+    .flex-demo {
+      display: flex;
+      gap: 10px;
+    }
+    .flex-demo .box {
+      background: orange;
+      padding: 20px;
+      flex: 1;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    /* Grid Example */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .grid-demo .cell {
+      background: lightblue;
+      padding: 20px;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    /* Animation Example */
+    .animate-me {
+      display: inline-block;
+      padding: 10px 20px;
+      background: crimson;
+      color: white;
+      border-radius: 5px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Styling Techniques in CSS</h1>
+
+  <section>
+    <h2>1. Inline Style</h2>
+    <p style="color: green; font-weight: bold;">
+      This text is styled using inline CSS.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Internal Style</h2>
+    <p class="internal">
+      This text is styled using internal CSS (inside &lt;style&gt; in head).
+    </p>
+  </section>
+
+  <section>
+    <h2>3. External Style (simulated internally)</h2>
+    <p class="external">
+      This text is styled using what would normally be an external CSS file.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. CSS Variables</h2>
+    <p class="variable-demo">
+      This uses a custom CSS variable for color and background.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Flexbox</h2>
+    <div class="flex-demo">
+      <div class="box">A</div>
+      <div class="box">B</div>
+      <div class="box">C</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Grid</h2>
+    <div class="grid-demo">
+      <div class="cell">1</div>
+      <div class="cell">2</div>
+      <div class="cell">3</div>
+      <div class="cell">4</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Animation</h2>
+    <div class="animate-me">I bounce!</div>
+  </section>
+
+</body>
+</html>

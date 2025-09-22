@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real-time Clock & Framework Comparison</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+      color: #222;
+    }
+
+    /* Clock styling */
+    #clock {
+      font-size: 3rem;
+      font-family: monospace;
+      background: #1e293b;
+      color: #fff;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      text-align: center;
+      margin: 20px auto;
+      width: fit-content;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-top: 30px;
+      color: #333;
+    }
+
+    /* Table styling */
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 20px auto;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+
+    tr:hover {
+      background: #eaf4ea;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Real-time Clock & Web Framework Comparison</h1>
+
+  <!-- Real-time clock -->
+  <div id="clock">--:--:--</div>
+
+  <!-- Comparison Table -->
+  <h2>React vs Angular</h2>
+  <table>
+    <tr>
+      <th>Aspect</th>
+      <th>React</th>
+      <th>Angular</th>
+    </tr>
+    <tr>
+      <td>Type</td>
+      <td>JavaScript library for UI</td>
+      <td>Full-fledged framework</td>
+    </tr>
+    <tr>
+      <td>Architecture</td>
+      <td>Component-based, unidirectional data flow</td>
+      <td>Component-based, TypeScript + DI + RxJS</td>
+    </tr>
+    <tr>
+      <td>Learning Curve</td>
+      <td>Easy to start; choose your own libs</td>
+      <td>Steep (many concepts: DI, RxJS, decorators)</td>
+    </tr>
+    <tr>
+      <td>Features</td>
+      <td>Lightweight, needs extra libs (Router, Redux)</td>
+      <td>All-in-one: Router, Forms, RxJS, CLI, testing</td>
+    </tr>
+    <tr>
+      <td>Use Cases</td>
+      <td>Small-to-large SPAs, flexible setups</td>
+      <td>Enterprise-scale apps with strong conventions</td>
+    </tr>
+    <tr>
+      <td>Best For</td>
+      <td>Teams wanting flexibility & gradual adoption</td>
+      <td>Teams needing structure & TypeScript-first dev</td>
+    </tr>
+  </table>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>
